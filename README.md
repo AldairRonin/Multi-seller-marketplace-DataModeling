@@ -164,3 +164,26 @@ The design combines referencing and embedding according to the application's wor
 CartItem and OrderItem are conceptual entities in the ERD, but they are not separate MongoDB collections in the CRD. They are embedded structures inside their parent documents.
 
 This approach keeps frequently accessed data together while avoiding duplication of complete product, seller and customer documents.
+
+## 2.4. Estimated Number of Related Objects
+
+The following estimates describe the expected number of related objects in the marketplace system. These values are based on the workload assumptions from Step 1.
+
+| Relationship | Approximate Number of Related Objects |
+|---|---|
+| One Seller → Products | Approximately 100 products per seller |
+| One Seller → Orders | Approximately 2.2 orders per day per seller on average at year-end |
+| One Customer → Orders | Approximately 4 orders per year |
+| One Customer → Carts | 0 or 1 active cart per customer |
+| One Cart → CartItems | Approximately 5 items per cart |
+| One Product → CartItems | 0 to many cart items |
+| One Order → OrderItems | Approximately 1–5 items per order (assumption) |
+| One Product → OrderItems | 0 to many order items |
+
+**Additional assumptions:**
+
+- The number of products and orders may vary between sellers.
+- The average of 2.2 orders per seller per day assumes an even distribution of orders among 1,000 sellers. Actual distribution may differ.
+- The estimated 1–5 items per order is a working assumption because the exact average was not specified in Step 1.
+- A product can appear in multiple customers' carts and in multiple orders.
+- A customer can have only one active cart at a time.
