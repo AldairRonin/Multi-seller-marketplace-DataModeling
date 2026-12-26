@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1260" viewBox="0 0 1800 1260" role="img" aria-labelledby="title desc">
+<title id="title">Multi-seller Marketplace — Entity Relationship Diagram</title>
+<desc id="desc">Conceptual ERD with Sellers, Products, Customers, Carts, Orders, CartItem and OrderItem, with cardinalities and approximate relationship sizes.</desc>
+<defs>
+<style>
+.bg{fill:#f8fafc}.card{fill:#fff;stroke:#334155;stroke-width:2}.rule{stroke:#cbd5e1;stroke-width:1.4}.entityTitle{font:700 19px Arial,sans-serif;fill:#0f172a}.key{font:700 13px Arial,sans-serif;fill:#2563eb}.field{font:15px Arial,sans-serif;fill:#0f172a}.dtype{font:14px Arial,sans-serif;fill:#475569}.rel{fill:none;stroke:#64748b;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.relLabel{font:600 14px Arial,sans-serif;fill:#334155}.labelBg{fill:#fff;stroke:#cbd5e1;stroke-width:1}.heading{font:700 27px Arial,sans-serif;fill:#0f172a}.subheading{font:14px Arial,sans-serif;fill:#64748b}.note{font:14px Arial,sans-serif;fill:#334155}.cardinality{font:700 13px Arial,sans-serif;fill:#0f766e}.legendBox{fill:#f1f5f9;stroke:#cbd5e1;stroke-width:1.3}
+</style>
+</defs>
+<rect width="1800" height="1260" class="bg"/>
+<text x="60" y="42" class="heading">Multi-seller Marketplace — ERD</text>
+<text x="60" y="65" class="subheading">Conceptual model · PK = Primary Key · FK = Foreign Key · Cardinalities show relationship constraints</text>
+
+<!-- Relationships behind entities -->
+<path d="M390 180 H530" class="rel"/>
+<path d="M390 210 H455 V610 H530" class="rel"/>
+<path d="M1320 160 H1190 V610 H940" class="rel"/>
+<path d="M1500 276 V440" class="rel"/>
+<path d="M1480 562 V850" class="rel"/>
+<path d="M920 310 H1185 V910 H1300" class="rel"/>
+<path d="M735 747 V900" class="rel"/>
+<path d="M530 310 H470 V1000 H500" class="rel"/>
+
+<!-- Relationship labels -->
+<g><rect x="400" y="142" width="120" height="28" rx="7" class="labelBg"/><text x="460" y="161" class="relLabel" text-anchor="middle">sells</text></g>
+<g><rect x="405" y="372" width="150" height="28" rx="7" class="labelBg"/><text x="480" y="391" class="relLabel" text-anchor="middle">receives</text></g>
+<g><rect x="1030" y="372" width="130" height="28" rx="7" class="labelBg"/><text x="1095" y="391" class="relLabel" text-anchor="middle">places</text></g>
+<g><rect x="1510" y="332" width="150" height="28" rx="7" class="labelBg"/><text x="1585" y="351" class="relLabel" text-anchor="middle">owns active cart</text></g>
+<g><rect x="1495" y="682" width="135" height="28" rx="7" class="labelBg"/><text x="1562.5" y="701" class="relLabel" text-anchor="middle">contains</text></g>
+<g><rect x="1000" y="302" width="180" height="28" rx="7" class="labelBg"/><text x="1090" y="321" class="relLabel" text-anchor="middle">included in</text></g>
+<g><rect x="745" y="797" width="150" height="28" rx="7" class="labelBg"/><text x="820" y="816" class="relLabel" text-anchor="middle">contains</text></g>
+<g><rect x="420" y="812" width="150" height="28" rx="7" class="labelBg"/><text x="495" y="831" class="relLabel" text-anchor="middle">included in</text></g>
+
+<!-- Cardinality annotations -->
+<text x="372" y="167" class="cardinality">1</text><text x="495" y="167" class="cardinality">0..N · ~100 products/seller</text>
+<text x="372" y="230" class="cardinality">1</text><text x="475" y="635" class="cardinality">0..N · ~2.2 orders/seller/day avg.</text>
+<text x="1290" y="145" class="cardinality">1</text><text x="960" y="635" class="cardinality">0..N · ~4 orders/customer/year</text>
+<text x="1515" y="300" class="cardinality">1</text><text x="1515" y="430" class="cardinality">0..1 active</text>
+<text x="1490" y="585" class="cardinality">1</text><text x="1490" y="835" class="cardinality">0..N · ~5 items/cart</text>
+<text x="895" y="295" class="cardinality">1</text><text x="1160" y="930" class="cardinality">0..N</text>
+<text x="750" y="770" class="cardinality">1</text><text x="750" y="890" class="cardinality">1..N · ~1–5 positions/order*</text>
+<text x="510" y="325" class="cardinality">1</text><text x="505" y="1025" class="cardinality">0..N</text>
+
+<g class="entity"><rect x="60" y="110" width="330" height="208" rx="12" class="card"/><path d="M60,150 H390" class="rule"/><path d="M120,150 V318 M290,150 V318" class="rule"/><text x="225" y="137" class="entityTitle" text-anchor="middle">Sellers</text><text x="72" y="169" class="key">PK</text><text x="132" y="169" class="field">seller_id</text><text x="302" y="169" class="dtype">ObjectId</text><text x="132" y="197" class="field">store_name</text><text x="302" y="197" class="dtype">String</text><text x="132" y="225" class="field">owner_name</text><text x="302" y="225" class="dtype">String</text><text x="132" y="253" class="field">email</text><text x="302" y="253" class="dtype">String</text><text x="132" y="281" class="field">phone</text><text x="302" y="281" class="dtype">String</text><text x="132" y="309" class="field">status</text><text x="302" y="309" class="dtype">String</text></g>
+<g class="entity"><rect x="530" y="70" width="390" height="272" rx="12" class="card"/><path d="M530,110 H920" class="rule"/><path d="M590,110 V342 M780,110 V342" class="rule"/><text x="725" y="97" class="entityTitle" text-anchor="middle">Products</text><text x="542" y="129" class="key">PK</text><text x="602" y="129" class="field">product_id</text><text x="792" y="129" class="dtype">ObjectId</text><text x="542" y="158" class="key">FK</text><text x="602" y="158" class="field">seller_id</text><text x="792" y="158" class="dtype">ObjectId</text><text x="602" y="187" class="field">name</text><text x="792" y="187" class="dtype">String</text><text x="602" y="216" class="field">description</text><text x="792" y="216" class="dtype">String</text><text x="602" y="245" class="field">category</text><text x="792" y="245" class="dtype">String</text><text x="602" y="274" class="field">price</text><text x="792" y="274" class="dtype">Decimal128</text><text x="602" y="303" class="field">stock_quantity</text><text x="792" y="303" class="dtype">Int32</text><text x="602" y="332" class="field">status</text><text x="792" y="332" class="dtype">String</text></g>
+<g class="entity"><rect x="1320" y="70" width="360" height="185" rx="12" class="card"/><path d="M1320,110 H1680" class="rule"/><path d="M1380,110 V255 M1550,110 V255" class="rule"/><text x="1500" y="97" class="entityTitle" text-anchor="middle">Customers</text><text x="1332" y="129" class="key">PK</text><text x="1392" y="129" class="field">customer_id</text><text x="1562" y="129" class="dtype">ObjectId</text><text x="1392" y="158" class="field">first_name</text><text x="1562" y="158" class="dtype">String</text><text x="1392" y="187" class="field">last_name</text><text x="1562" y="187" class="dtype">String</text><text x="1392" y="216" class="field">email</text><text x="1562" y="216" class="dtype">String</text><text x="1392" y="245" class="field">phone</text><text x="1562" y="245" class="dtype">String</text></g>
+<g class="entity"><rect x="530" y="485" width="410" height="272" rx="12" class="card"/><path d="M530,525 H940" class="rule"/><path d="M590,525 V757 M780,525 V757" class="rule"/><text x="735" y="512" class="entityTitle" text-anchor="middle">Orders</text><text x="542" y="544" class="key">PK</text><text x="602" y="544" class="field">order_id</text><text x="792" y="544" class="dtype">ObjectId</text><text x="542" y="573" class="key">FK</text><text x="602" y="573" class="field">customer_id</text><text x="792" y="573" class="dtype">ObjectId</text><text x="542" y="602" class="key">FK</text><text x="602" y="602" class="field">seller_id</text><text x="792" y="602" class="dtype">ObjectId</text><text x="602" y="631" class="field">total_amount</text><text x="792" y="631" class="dtype">Decimal128</text><text x="602" y="660" class="field">shipping_address</text><text x="792" y="660" class="dtype">String</text><text x="602" y="689" class="field">status</text><text x="792" y="689" class="dtype">String</text><text x="602" y="718" class="field">payment_status</text><text x="792" y="718" class="dtype">String</text><text x="602" y="747" class="field">created_at</text><text x="792" y="747" class="dtype">Date</text></g>
+<g class="entity"><rect x="1300" y="440" width="360" height="127" rx="12" class="card"/><path d="M1300,480 H1660" class="rule"/><path d="M1360,480 V567 M1530,480 V567" class="rule"/><text x="1480" y="467" class="entityTitle" text-anchor="middle">Carts</text><text x="1312" y="499" class="key">PK</text><text x="1372" y="499" class="field">cart_id</text><text x="1542" y="499" class="dtype">ObjectId</text><text x="1312" y="528" class="key">FK</text><text x="1372" y="528" class="field">customer_id</text><text x="1542" y="528" class="dtype">ObjectId</text><text x="1372" y="557" class="field">status</text><text x="1542" y="557" class="dtype">String</text></g>
+<g class="entity"><rect x="500" y="900" width="440" height="214" rx="12" class="card"/><path d="M500,940 H940" class="rule"/><path d="M575,940 V1114 M765,940 V1114" class="rule"/><text x="720" y="927" class="entityTitle" text-anchor="middle">OrderItem (associative entity)</text><text x="512" y="959" class="key">PK,FK</text><text x="587" y="959" class="field">order_id</text><text x="777" y="959" class="dtype">ObjectId</text><text x="512" y="988" class="key">PK,FK</text><text x="587" y="988" class="field">product_id</text><text x="777" y="988" class="dtype">ObjectId</text><text x="587" y="1017" class="field">product_name</text><text x="777" y="1017" class="dtype">String</text><text x="587" y="1046" class="field">unit_price</text><text x="777" y="1046" class="dtype">Decimal128</text><text x="587" y="1075" class="field">quantity</text><text x="777" y="1075" class="dtype">Int32</text><text x="587" y="1104" class="field">subtotal</text><text x="777" y="1104" class="dtype">Decimal128</text></g>
+<g class="entity"><rect x="1300" y="850" width="380" height="127" rx="12" class="card"/><path d="M1300,890 H1680" class="rule"/><path d="M1375,890 V977 M1535,890 V977" class="rule"/><text x="1490" y="877" class="entityTitle" text-anchor="middle">CartItem (associative entity)</text><text x="1312" y="909" class="key">PK,FK</text><text x="1387" y="909" class="field">cart_id</text><text x="1547" y="909" class="dtype">ObjectId</text><text x="1312" y="938" class="key">PK,FK</text><text x="1387" y="938" class="field">product_id</text><text x="1547" y="938" class="dtype">ObjectId</text><text x="1387" y="967" class="field">quantity</text><text x="1547" y="967" class="dtype">Int32</text></g>
+
+<rect x="1030" y="1080" width="650" height="105" rx="10" class="legendBox"/>
+<text x="1050" y="1108" class="note">Design assumptions</text>
+<text x="1050" y="1133" class="note">• One Order belongs to one Customer and one Seller.</text>
+<text x="1050" y="1157" class="note">• Products from different Sellers are split into separate Orders.</text>
+<text x="1050" y="1181" class="note">* 1–5 product positions per order is a planning assumption.</text>
+</svg>
