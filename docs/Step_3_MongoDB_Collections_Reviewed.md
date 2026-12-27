@@ -28,6 +28,7 @@ The `sellers` collection stores information about marketplace sellers and their 
 | `email` | String | Yes | Valid email format; must be unique. |
 | `phone` | String | No | 7–20 characters; stored as a string to preserve `+`, spaces, hyphens, and leading zeros. |
 | `status` | String | Yes | One of: `active`, `inactive`, `suspended`. |
+|`seller_store_name`| String | Yes |
 
 ### Sample Document
 
@@ -39,6 +40,7 @@ The `sellers` collection stores information about marketplace sellers and their 
   "email": "contact@techhub.kz",
   "phone": "+7 701 234 56 78",
   "status": "active"
+  
 }
 ```
 
@@ -86,6 +88,7 @@ The `products` collection stores information about products offered by marketpla
 | `price` | Decimal128 | Yes | Greater than 0; monetary values are assumed to be in KZT. |
 | `stock_quantity` | Int32 | Yes | 0 or greater. |
 | `status` | String | Yes | One of: `active`, `inactive`, `out_of_stock`. |
+|`seller_store_name`| String | Yes |
 
 The application must keep `status` consistent with `stock_quantity`. For example, a product with zero available units should not be presented as available for purchase.
 
@@ -100,7 +103,8 @@ The application must keep `status` consistent with `stock_quantity`. For example
   "category": "Electronics",
   "price": { "$numberDecimal": "650000.00" },
   "stock_quantity": { "$numberInt": "15" },
-  "status": "active"
+  "status": "active",
+  "seller_store_name": "TechHub"
 }
 ```
 
@@ -119,6 +123,15 @@ db.products.createIndex({
 ```
 
 The order of fields in the compound index matters. This index is designed for queries that filter by category and then by price; it is not intended to replace an index for every possible price-only query.
+
+```javascript
+
+db.products.createIndex({
+  seller_id: 1
+})
+```
+
+This index helps find all products belonging to a specific seller. It supports updating the duplicated seller_store_name field when a seller changes their store name.
 
 ### Growth Check
 
