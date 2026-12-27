@@ -126,7 +126,7 @@ try {
           product_id: ObjectId("65a123456789012345678902"),
           product_name: "Samsung Galaxy S25",
           unit_price: NumberDecimal("650000.00"),
-          quantity: NumberInt(1),
+          quantity: NumberInt(2),
           subtotal: NumberDecimal("650000.00")
         }
       ],
