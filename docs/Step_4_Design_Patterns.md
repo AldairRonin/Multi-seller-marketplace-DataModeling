@@ -182,4 +182,58 @@ We calculate the subtotals and total order amount when the order is created and 
 }
 ```
 
-The calculations
+The calculations are:
+
+Item subtotal = unit price × quantity.
+
+Total amount = sum of all item subtotals.
+
+The values are calculated once when the order is created instead of being recalculated during every read.
+
+Improved Operations
+
+Operation 7 — Seller Views Incoming Orders (5,000 reads/day).
+
+Sellers can retrieve the stored total amount directly when viewing their incoming orders.
+
+Operation 9 — Customer Views Order History (2,000 reads/day).
+
+Customers can retrieve the stored total amount directly when viewing their previous purchases.
+
+This simplifies read operations and avoids repeated calculations.
+
+Trade-off
+
+The computed fields duplicate information that could be calculated from the items array. This slightly increases document size and requires additional calculation logic during order creation.
+
+If order items are modified, the application must recalculate and update both subtotal and total_amount to prevent inconsistent values.
+
+In our design, order items become immutable after an order is successfully placed. Therefore, computed values do not need to be recalculated during normal order-history reads.
+
+4.3. Summary of Applied Design Patterns
+
+Design Pattern
+
+Collection
+
+Improved Operations
+
+Main Trade-off
+
+Extended Reference
+
+products
+
+Operation 1
+
+Duplicated seller information and update maintenance
+
+Computed
+
+orders
+
+Operations 7 and 9
+
+Additional storage and consistency requirements
+
+Both patterns improve read performance for important marketplace operations. They introduce some data duplication and additional maintenance responsibilities, but these costs are acceptable for our expected workload.
