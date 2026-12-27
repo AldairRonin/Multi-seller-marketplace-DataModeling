@@ -174,7 +174,7 @@ The following estimates describe the expected number of related objects in the m
 | Relationship | Approximate Number of Related Objects |
 |---|---|
 | One Seller → Products | Approximately 100 products per seller |
-| One Seller → Orders | Approximately 2.2 orders per day per seller on average at year-end |
+| One Seller → Orders | Approximately 800 orders per seller in total after one year |
 | One Customer → Orders | Approximately 4 orders per year |
 | One Customer → Carts | 0 or 1 active cart per customer |
 | One Cart → CartItems | Approximately 5 items per cart |
@@ -189,3 +189,11 @@ The following estimates describe the expected number of related objects in the m
 - The estimated 1–5 items per order is a working assumption because the exact average was not specified in Step 1.
 - A product can appear in multiple customers' carts and in multiple orders.
 - A customer can have only one active cart at a time.
+
+## Documentation
+
+- [ERD Diagram](docs/ERDv2.png)
+- [CRD Diagram](docs/CRDv4.png)
+- [Step 3 — MongoDB Collections](docs/Step_3_MongoDB_Collections_Reviewed.md)
+- [Step 4 — Design Patterns](docs/Step_4_Design_Patterns.md)
+- [Step 5 — Model Evaluation](docs/Step_5_Model_Evaluation.md)
