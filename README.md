@@ -48,6 +48,8 @@ All frequencies are **average daily rates at the end of year 1** (200,000 custom
 
 > **Ranking rationale:** The ranking reflects both frequency and business value. For example, placing an order is less frequent than adding to the cart, but losing an order costs money.
 
+**Additional detail for Operation 1:** Opening a product page also includes displaying the seller's store name alongside the product information. Both product details and the seller's store name should be available within the response-time requirement of less than 100 ms.
+
 
 # Step 2. Mapping Entities and Relationships
 
