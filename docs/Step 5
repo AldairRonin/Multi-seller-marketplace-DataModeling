@@ -103,10 +103,10 @@ try {
     {
       _id: ObjectId("65a123456789012345678902"),
       seller_id: ObjectId("65a123456789012345678901"),
-      stock_quantity: { $gte: NumberInt(1) }
+      stock_quantity: { $gte: NumberInt(2) }
     },
     {
-      $inc: { stock_quantity: NumberInt(-1) }
+      $inc: { stock_quantity: NumberInt(-2) }
     },
     { session }
   );
@@ -118,7 +118,7 @@ try {
   // 2. Create the order
   marketplace.orders.insertOne(
     {
-      _id: ObjectId("65a123456789012345678905"),
+      _id: ObjectId("65a123456789012345678906"),
       customer_id: ObjectId("65a123456789012345678903"),
       seller_id: ObjectId("65a123456789012345678901"),
       items: [
@@ -127,10 +127,10 @@ try {
           product_name: "Samsung Galaxy S25",
           unit_price: NumberDecimal("650000.00"),
           quantity: NumberInt(2),
-          subtotal: NumberDecimal("650000.00")
+          subtotal: NumberDecimal("1300000.00")
         }
       ],
-      total_amount: NumberDecimal("650000.00"),
+      total_amount: NumberDecimal("1300000.00"),
       shipping_address: {
         street: "Abay Avenue 10",
         city: "Astana",
@@ -151,7 +151,7 @@ try {
       items: {
         $elemMatch: {
           product_id: ObjectId("65a123456789012345678902"),
-          quantity: NumberInt(1)
+          quantity: NumberInt(2)
         }
       }
     },
@@ -159,7 +159,7 @@ try {
       $pull: {
         items: {
           product_id: ObjectId("65a123456789012345678902"),
-          quantity: NumberInt(1)
+          quantity: NumberInt(2)
         }
       }
     },
