@@ -28,7 +28,7 @@ The `sellers` collection stores information about marketplace sellers and their 
 | `email` | String | Yes | Valid email format; must be unique. |
 | `phone` | String | No | 7–20 characters; stored as a string to preserve `+`, spaces, hyphens, and leading zeros. |
 | `status` | String | Yes | One of: `active`, `inactive`, `suspended`. |
-|`seller_store_name`| String | Yes |
+
 
 ### Sample Document
 
